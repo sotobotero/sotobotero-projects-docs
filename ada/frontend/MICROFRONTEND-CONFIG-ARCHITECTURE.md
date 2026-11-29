@@ -95,7 +95,7 @@ npm start -- --port 4208
 ```
 
 Restaurante: mesero (mesas, reservas, pedido y cobro), cocina y configuración de mesas. Un solo remoto con cuatro módulos expuestos y una ruta del host
-cada uno: `/restaurante/mesas` (`TABLE_SERVICE`), `/restaurante/pedidos` (`TABLE_SERVICE`), `/restaurante/cocina` (`KITCHEN`) y `/restaurante/configurar` (`TABLE_ADMIN`). Entrada runtime:
+cada uno: `/restaurante/mesas` (`TABLE_SERVICE`), `/restaurante/cocina` (`KITCHEN`) y `/restaurante/configurar` (`TABLE_ADMIN`). Entrada runtime:
 `mfRestaurantRemoteEntry` (fallback `MF_RESTAURANT_REMOTE_ENTRY` en `environment*.ts`). Detalle en `mf-restaurant/README.md`.
 
 ### URLs de validación rápida
