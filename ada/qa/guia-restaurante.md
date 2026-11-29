@@ -200,7 +200,7 @@ Detalle: [compras y cuentas por pagar](e2e-compras-cuentas-por-pagar.md).
 
 | Tema | Estado | Qué decir |
 |---|---|---|
-| Domicilios y recogidas | funciona | el pedido del catálogo se aprueba y se sigue en *Domicilios* |
+| Domicilios y recogidas | funciona | el pedido del catálogo se aprueba y se sigue en **Pedidos** ([guion](e2e-pedidos.md)) |
 | Reservas | funciona | el cliente reserva en el sitio del negocio y el pedido espera en *Mesas → Reservas*; el negocio necesita el servicio *Reserva* cargado |
 | Comandas impresas | construido | sale en papel de 80 mm; requiere el agente de impresión instalado en el local |
 

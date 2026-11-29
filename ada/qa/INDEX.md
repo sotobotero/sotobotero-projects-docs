@@ -13,6 +13,7 @@
 | El negocio es… | Corre esto, en este orden |
 |---|---|
 | **Restaurante, cafetería o bar** | [guia-restaurante.md](guia-restaurante.md) → por papel: [dueño](e2e-restaurante-dueno.md) → [mesero](e2e-restaurante-mesero.md) → [cocina](e2e-restaurante-cocina.md) → [comensal](e2e-restaurante-comensal.md) → [aprobación y plato agotado](e2e-restaurante-aprobacion-y-agotado.md) |
+| **Cualquiera que reciba pedidos** | [la pantalla de pedidos](e2e-pedidos.md): aprobar, alistar, entregar y cobrar |
 | **Manufactura, confección o algo que pase por estaciones** | [guia-produccion-etapas.md](guia-produccion-etapas.md) → [conteo de inventario](e2e-conteo-de-inventario.md) *(heredado)* |
 | **Joyería, ropa, ferretería o tienda** | [producto y venta](e2e-happy-path-inventario-facturacion.md) *(heredado)* → [separados y cartera](e2e-cartera-separados.md) *(heredado)* → [conteo de inventario](e2e-conteo-de-inventario.md) *(heredado)* |
 | **Clínica u odontología** | [historia clínica y RIPS](e2e-historia-clinica-rips.md) → [separados y cartera](e2e-cartera-separados.md) *(heredado)* → [la caja cuadra](e2e-reporte-de-caja.md) *(heredado)*. El módulo clínico solo vive en el Backoffice |

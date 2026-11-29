@@ -1,6 +1,6 @@
 # Probar lo que hace el mesero
 
-> **Atiende, confirma y cobra.** Pantallas **Mesas**, **Pedidos**, **Domicilios** y **Propinas**, con permiso
+> **Atiende, confirma y cobra.** Pantallas **Mesas**, **Pedidos** (menú principal) y **Propinas**, con permiso
 > `TABLE_SERVICE`. Las direcciones, en [00-acceso.md](00-acceso.md). Antes: lo que deja listo [el dueño](e2e-restaurante-dueno.md).
 
 ```mermaid
@@ -118,12 +118,12 @@ flowchart LR
 
 | # | Haz | Debe pasar | ✔ |
 |---|---|---|---|
-| M-20 | En **Pedidos** elige *Todas las sucursales* | Cada tarjeta dice su sucursal; **Mesas** conserva la tuya | ☐ |
+| M-20 | En **Pedidos** elige *Todas* en **Sucursal** | Salen los pedidos de todas; **Mesas** conserva la tuya | ☐ |
 | M-21 | Elige una sola | No salen mesas ni reservas de la otra; los domicilios sí | ☐ |
 | M-22 | **Reservas** en *Todas* y **Sentar** una | Ofrece solo mesas de la sucursal reservada | ☐ |
 | M-23 | Abre un pedido de otra sucursal y comparte la carta | Funciona con la mesa de ese pedido | ☐ |
-| M-24 | **Domicilios**: *Despachar*, *En camino*, *Entregado*; en uno para recoger, *Marcar listo* y *Retirado* | Avanza de estado; con platos aún en cocina no deja salir | ☐ |
-| M-25 | Marca **No entregado** y **Reintentar** hasta agotar los intentos | Al agotarlos solo se puede cancelar | ☐ |
+| M-24 | **Pedidos → Por entregar**: *Despachar*, *En camino*, **Cobrar** y *Entregado*; en uno para recoger, *Listo para recoger*, **Cobrar** y *Retirado* | Avanza de estado; no deja entregar sin cobrar; con productos sin alistar sigue en *Alistando* | ☐ |
+| M-25 | Marca **No entregado** y **Reintentar salida** hasta agotar los intentos | Al agotarlos solo se puede cancelar | ☐ |
 
 ## 🩺 Si algo falla
 
