@@ -40,6 +40,54 @@ que la planta ve moverse son los paquetes de un lado a otro, no las existencias.
 
 El detalle de cómo se arma un producto y cuándo baja el inventario está en *interno*: `docs/RECIPES_AND_PRODUCTION.md`.
 
+## 🧩 Los productos compuestos: la fórmula vive en el producto
+
+Un producto compuesto es un producto normal con una **fórmula** (sus componentes, cantidades y rendimiento). No hay una
+pantalla aparte para armarla: se hace en el producto. El menú **Productos compuestos** sigue existiendo, pero solo lleva
+a la lista de productos con el filtro **Compuesto** ya puesto.
+
+```mermaid
+---
+title: Dónde se arma un producto compuesto · todos los caminos terminan en la ficha del producto
+---
+flowchart LR
+    M["📋 Menú<br/>Productos compuestos"]:::entrada
+    L["📦 Lista de productos<br/>filtro Compuesto = Sí"]:::pantalla
+    F["🧾 Ficha del producto<br/>pestaña Composición"]:::pantalla
+    G["💾 Guardar (el de la ficha)<br/>guarda el producto y su composición<br/>en una sola acción"]:::sistema
+    M --> L --> F --> G
+    L2["📦 Menú Productos<br/>cualquier producto"]:::entrada --> F
+
+    classDef entrada fill:#f5f8ff,stroke:#c3d4f0,stroke-width:1px,color:#1e3a8a
+    classDef pantalla fill:#f3faf4,stroke:#a7d9b4,stroke-width:1px,color:#1d4d2b
+    classDef sistema fill:#f7f5ff,stroke:#cfc3f2,stroke-width:1px,color:#4c1d95
+```
+
+| # | Acción | Esperado |
+|---|---|---|
+| 1 | Abrir el menú *Inventario → Productos compuestos* | Llega a la lista de **Productos** con la columna **Compuesto** filtrada en *Compuestos* |
+| 2 | Abrir un producto compuesto y entrar a la pestaña **Composición** | Se ve la tabla editable con **Componente**, **Unidades**, costo y operación, el **Rendimiento** y la casilla **Descuenta por receta al vender** (solo se puede marcar en productos; en servicios aparece apagada, con su explicación) |
+| 3 | Cambiar una cantidad y pulsar **Guardar** (el de la ficha, abajo) | Un solo mensaje de éxito; al reabrir el producto la cantidad quedó |
+| 4 | Abrir un producto **simple** (cualquier tipo: producto, servicio, comodín) y entrar a **Composición** | Solo el botón **Convertir en compuesto** |
+| 5 | Pulsarlo, agregar un componente con cantidad y unidad, y **Guardar** (nada se escribe en la base hasta ese botón) | El producto pasa a ser compuesto: en la lista la columna **Compuesto** lo marca y el filtro lo encuentra |
+| 6 | Pulsar **Quitar composición** y confirmar | Pide confirmación porque borra de inmediato y no se deshace. El producto vuelve a ser simple, con su existencia y sus ventas intactas. Si tenía la marca *Descuenta por receta al vender*, el sistema lo rechaza: primero se apaga la casilla y se guarda |
+| 7 | Abrir un producto **nuevo**, sin guardar, y entrar a **Composición** | Pide guardar el producto antes de componerlo |
+
+**Quién lo ve.** El permiso *Productos compuestos* siempre viene con el de *Productos*: quien puede armar fórmulas abre la
+ficha del producto. Si falta uno, el menú lleva a una pantalla que el usuario no puede abrir.
+
+**Lo que NO debe pasar.**
+
+- Abrir un producto y ver la composición de **otro** (la pestaña se reinicia al abrir cada producto).
+- Que **Quitar composición** borre sin pedir confirmación, o que **Guardar** no guarde también los cambios de la composición.
+- Un scroll horizontal en la tabla de componentes.
+- Que el producto compuesto quede con la marca *Descuenta por receta al vender* sin componentes o con existencia propia: el
+  sistema lo rechaza con un mensaje.
+- Que el catálogo de ventas deje de ver sus paquetes como compuestos: en esos la marca de receta va apagada.
+
+Cómo se arma una receta de restaurante y cuándo baja el inventario: *interno*, `docs/RECIPES_AND_PRODUCTION.md`. Cómo se
+ordena el catálogo de ventas: `docs/SALES_CATALOG.md`.
+
 ## 📋 Antes de empezar
 
 - Una base con la **migración 293** aplicada (si falta, la pantalla dice *«the production status is not seeded»*).
@@ -171,4 +219,4 @@ curl -X POST "$ADA/restapi/v1/production/packets/34/move?target=RECHAZADO&reason
 - **Elegir la ruta al crear la orden**, en la pantalla del Backoffice: hoy se asigna por la API.
 - **El botón de rechazo y el de salida a maquila** en la pantalla: hoy se piden por la API.
 
-**Última revisión:** 2026-11-20.
+**Última revisión:** 2026-12-11.
