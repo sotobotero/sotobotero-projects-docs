@@ -141,6 +141,7 @@ Se reporta con estos seis datos y con eso el fallo se encuentra:
 |---|---|
 | [INVENTORY_ONBOARDING_STRATEGY.md](INVENTORY_ONBOARDING_STRATEGY.md) | cargar el inventario de un negocio que abre sin sistema |
 | [guia-ciclo-del-negocio.md](guia-ciclo-del-negocio.md) | el día del negocio completo, para el dueño |
+| [guia-contratos-y-facturacion.md](guia-contratos-y-facturacion.md) | contratos, permanencias, ciclos y métodos de pago |
 
 </details>
 
